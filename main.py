@@ -1,10 +1,11 @@
 from flask import *
 import sqlite3 as sq
 import re
+import os
 
 app=Flask(__name__)
 
-app.secret_key = "skgfkajhsdukahdanhd"
+app.secret_key = os.getenv("SECRET_KEY", "development-only-secret")
 
 @app.route('/', methods=['GET', 'POST'])
 def index():
