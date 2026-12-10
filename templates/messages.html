@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Messages - Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Animated Background Layer -->
+    <div id="starfield"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top px-4 py-3">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{{ url_for('index') }}#home">Yashwant Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#contact">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link active text-purple fw-semibold" href="{{ url_for('view_messages') }}">Messages</a></li>
+                    <li class="nav-item ms-2"><i class="fas fa-sun theme-toggle" id="themeToggleBtn" title="Toggle Light/Dark Mode"></i></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container main-content py-5 mt-5">
+        <div class="row mb-4">
+            <div class="col text-center">
+                <h2 class="section-title">Received <span class="highlight">Messages</span></h2>
+                <p class="text-muted">Here are all the inquiries submitted through your portfolio contact form.</p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                {% if messages %}
+                    <div class="list-group gap-3 bg-transparent">
+                        {% for msg in messages %}
+                            <div class="list-group-item about-card p-4 rounded text-white">
+                                <div class="d-flex w-100 justify-content-between align-items-center mb-2">
+                                    <h5 class="mb-1 text-purple fw-bold">{{ msg['fullname'] }} <small class="text-muted fw-normal fs-6">&lt;{{ msg['email'] }}&gt;</small></h5>
+                                    <small class="text-muted">{{ msg['id'] }}</small>
+                                </div>
+                                <p class="mb-1 text-light" style="white-space: pre-wrap;">{{ msg['message'] }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-5 about-card rounded p-5">
+                        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                        <h4 class="text-muted">No messages received yet.</h4>
+                        <p class="text-muted small">Submit a message from the contact form on the home page to test it out!</p>
+                        <a href="{{ url_for('index') }}#contact" class="btn btn-primary custom-btn mt-3">Go to Contact Form</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{{ url_for('index') }}" class="btn btn-outline-custom"><i class="fas fa-arrow-left me-2"></i> Back to Portfolio</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

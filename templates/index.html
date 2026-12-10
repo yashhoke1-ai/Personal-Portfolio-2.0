@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yashwant Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Animated Background Layer -->
+    <div id="starfield"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg fixed-top px-4 py-3">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="{{ url_for('index') }}#home">Yashwant Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link active" href="{{ url_for('index') }}#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}#contact">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link text-purple fw-semibold" href="{{ url_for('view_messages') }}">Messages</a></li>
+                    <li class="nav-item ms-2"><i class="fas fa-sun theme-toggle" id="themeToggleBtn" title="Toggle Light/Dark Mode"></i></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container main-content">
+
+        <!-- Flash Messages Alert Banner -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="row justify-content-center mt-5 pt-4">
+                    <div class="col-md-8">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show shadow" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- ========================= -->
+        <!-- SECTION: HOME / HERO      -->
+        <!-- ========================= -->
+        <section id="home" class="vh-100 d-flex flex-column justify-content-center align-items-center text-center">
+            <h1 class="display-4 fw-bold mb-3">Hi, I'm <span class="highlight">Yashwant</span> Hoke</h1>
+            <p class="text-muted mb-4 desc-text">I create stellar web experiences with modern technologies. Specializing in front-end and back-end<br> development, I build interfaces that are both beautiful and functional.</p>
+            <a href="#projects" class="btn btn-primary px-4 py-2 custom-btn">View My Work</a>
+            <div class="scroll-indicator mt-5">
+                <small class="text-muted d-block">Scroll</small>
+                <i class="fas fa-arrow-down text-purple"></i>
+            </div>
+        </section>
+
+        <!-- ========================= -->
+        <!-- SECTION: ABOUT ME         -->
+        <!-- ========================= -->
+        <section id="about" class="py-5">
+            <h2 class="section-title text-center mb-5">About <span class="highlight">Me</span></h2>
+            <div class="row align-items-center justify-content-between g-5">
+                <div class="col-lg-6">
+                    <h3 class="fw-bold mb-3">Passionate for Backend Developer</h3>
+                    <p class="mb-4" style="line-height: 1.8;">
+                        With over 7 months of experience in Full stack development, I specialize in creating responsive, accessible, and performant web applications and console base projects using modern technologies.<br><br>
+                        I'm passionate about creating elegant solutions to complex problems, and I'm constantly learning new technologies and techniques to stay at the forefront of the ever-evolving.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#contact" class="btn btn-primary custom-btn">Get In Touch</a>
+                        <a href="{{ url_for('static', filename='Yashwant_Kalyanrao_Hoke_CV.pdf') }}" class="btn btn-outline-custom px-4" download>Download CV</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-flex flex-column gap-3">
+                    <div class="about-card p-4 rounded">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <i class="fas fa-code text-purple fa-lg"></i>
+                            <h5 class="m-0">Web Development</h5>
+                        </div>
+                        <p class="m-0 small">Creating responsive websites and web applications with modern frameworks.</p>
+                    </div>
+                    <div class="about-card p-4 rounded">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <i class="fas fa-user-circle text-purple fa-lg"></i>
+                            <h5 class="m-0">Backend Developer</h5>
+                        </div>
+                        <p class="m-0 small">As a backend developer i focus on scalability,system realiability,problem solving and data handling rather than visual design</p>
+                    </div>
+                    <div class="about-card p-4 rounded">
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <i class="fas fa-briefcase text-purple fa-lg"></i>
+                            <h5 class="m-0">Project Management</h5>
+                        </div>
+                        <p class="m-0 small">Leading projects from conception to completion with agile methodologies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= -->
+        <!-- SECTION: MY SKILLS        -->
+        <!-- ========================= -->
+        <section id="skills" class="py-5">
+            <h2 class="section-title text-center mb-4">My <span class="highlight">Skills</span></h2>
+            
+            <div class="d-flex justify-content-center mb-5 gap-2 skill-filters">
+                <button class="btn btn-filter active" data-filter="all">All</button>
+                <button class="btn btn-filter" data-filter="frontend">Frontend</button>
+                <button class="btn btn-filter" data-filter="backend">Backend</button>
+                <button class="btn btn-filter" data-filter="tools">Tools</button>
+            </div>
+
+            <div class="row g-4 justify-content-center" id="skill-grid">
+                <!-- Frontend Skills -->
+                <div class="col-md-4 col-lg-4 skill-item frontend">
+                    <div class="skill-card p-4">
+                        <h5 class="mb-3">HTML</h5>
+                        <div class="progress custom-progress"><div class="progress-bar" style="width: 95%"></div></div>
+                        <small>95%</small>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-4 skill-item frontend">
+                    <div class="skill-card p-4">
+                        <h5 class="mb-3">JavaScript</h5>
+                        <div class="progress custom-progress"><div class="progress-bar" style="width: 90%"></div></div>
+                        <small>90%</small>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-4 skill-item frontend">
+                    <div class="skill-card p-4">
+                        <h5 class="mb-3">Bootstrap</h5>
+                        <div class="progress custom-progress"><div class="progress-bar" style="width: 90%"></div></div>
+                        <small>90%</small>
+                    </div>
+                </div>
+              
+                <div class="col-md-4 col-lg-4 skill-item frontend">
+                    <div class="skill-card p-4">
+                        <h5 class="mb-3"> CSS</h5>
+                        <div class="progress custom-progress"><div class="progress-bar" style="width: 90%"></div></div>
+                        <small>90%</small>
+                    </div>
+                </div>
+                
+
+                <!-- Backend Skills -->
+                 <div class="col-md-4 col-lg-4 skill-item backend">
+                    <div class="skill-card p-4">
+                        <h5 class="mb-3">Django</h5>
+                        <div class="progress custom-progress"><div class="progress-bar" style="width: 80%"></div></div>
+                        <small>80%</small>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-4 skill-item backend">
+                    <div class="skill-card p-4">
+                        <h5 class="mb-3">Flask</h5>
+                        <div class="progress custom-progress"><div class="progress-bar" style="width: 80%"></div></div>
+                        <small>80%</small>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-4 skill-item backend">
+                    <div class="skill-card p-4">
+                        <h5 class="mb-3">Python</h5>
+                        <div class="progress custom-progress"><div class="progress-bar" style="width: 75%"></div></div>
+                        <small>75%</small>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-4 skill-item backend">
+                    <div class="skill-card p-4">
+                        <h5 class="mb-3">MongoDB</h5>
+                        <div class="progress custom-progress"><div class="progress-bar" style="width: 70%"></div></div>
+                        <small>70%</small>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-4 skill-item backend">
+                    <div class="skill-card p-4">
+                        <h5 class="mb-3">SQL</h5>
+                        <div class="progress custom-progress"><div class="progress-bar" style="width: 65%"></div></div>
+                        <small>65%</small>
+                    </div>
+                </div>
+                <!--  -->
+
+                <!-- Tools -->
+                <div class="col-md-4 col-lg-4 skill-item tools">
+                    <div class="skill-card p-4">
+                        <h5 class="mb-3">Git / GitHub</h5>
+                        <div class="progress custom-progress"><div class="progress-bar" style="width: 90%"></div></div>
+                        <small>90%</small>
+                    </div>
+                </div>
+            
+            </div>
+        </section>
+
+        <!-- ========================= -->
+        <!-- SECTION: FEATURED PROJECTS-->
+        <!-- ========================= -->
+        <section id="projects" class="py-5">
+            <h2 class="section-title text-center mb-3">Featured <span class="highlight">Projects</span></h2>
+            <p class="text-center mb-5 desc-text">Here are some of my recent projects. Each project was carefully Build and Crafted<br> with attention to detail, performance, and user experience.</p>
+            
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="project-card p-3 rounded">
+                        <img src="{{ url_for('static', filename='assistance.png') }}" alt="Project 1" class="img-fluid rounded mb-3 w-100">
+                        <div class="d-flex gap-2 mb-2">
+                            <span class="badge badge-custom">Pyhton</span>
+                          
+                        </div>
+                        <h5 class="fw-bold">Jarvis AI Assistance</h5>
+                        <p class="small">Very useful assistance for daily life activities.</p>
+                        <a href="#"><i class="fab fa-twitch fa-lg"></i></a>
+                    </div>
+                    
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card p-3 rounded">
+                        <img src="{{ url_for('static', filename='portfolio.png') }}" alt="Project 2" class="img-fluid rounded mb-3 w-100">
+                        <div class="d-flex gap-2 mb-2">
+                            <span class="badge badge-custom">HTML/CSS</span>
+                            <span class="badge badge-custom">Java Script</span>
+                            <span class="badge badge-custom">Bootstrap</span>
+                            <span class="badge badge-custom">Python</span>
+                            <span class="badge badge-custom">Flask</span>
+                        </div>
+                        <h5 class="fw-bold">Personal Porfolio</h5>
+                        <p class="small">Interactive portfolio for showcasing my skills in full-stack development.</p>
+                        <a href="#"><i class="fab fa-twitch fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card p-3 rounded">
+                        <img src="https://via.placeholder.com/350x180.png?text=PENDING" alt="Project 3" class="img-fluid rounded mb-3 w-100">
+                        <div class="d-flex gap-2 mb-2">
+                        <span class="badge badge-custom">HTML/CSS</span>
+                            <span class="badge badge-custom">Java Script</span>
+                            <span class="badge badge-custom">Bootstrap</span>
+                            <span class="badge badge-custom">Python</span>
+                            <span class="badge badge-custom">Flask</span>
+                        </div>
+                        <h5 class="fw-bold">Face Track</h5>
+                        <p class="small">Attendance Management System "face-track-attendance-"</p>
+                        <a href="https://face-track-attendance-1.onrender.com/"><i class="fab fa-twitch fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= -->
+        <!-- SECTION: GET IN TOUCH     -->
+        <!-- ========================= -->
+        <section id="contact" class="py-5">
+            <h2 class="section-title text-center mb-3">Get In <span class="highlight">Touch</span></h2>
+            <p class="text-center mb-5 desc-text">Have a project in mind or want to collaborate? Feel free to reach out.<br> I'm always open to discussing new opportunities.</p>
+
+            <div class="row contact-container justify-content-center g-5">
+                <!-- Contact Info -->
+                <div class="col-md-5 contact-info p-4 rounded">
+                    <h4 class="mb-4">Contact Information</h4>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-envelope fa-lg me-3 text-purple"></i>
+                        <div><small class="d-block">Email</small><span>yashhoke1@gmail.com</span></div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-phone fa-lg me-3 text-purple"></i>
+                        <div><small class="d-block">Phone</small><span>+91 9021631850</span></div>
+                    </div>
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="fas fa-map-marker-alt fa-lg me-3 text-purple"></i>
+                        <div><small class="d-block">Location</small><span>Pune, Maharastra, India</span></div>
+                    </div>
+                    <hr class="my-4">
+                    <h6 class="mb-3">Connect With Me</h6>
+                    <div class="social-icons d-flex gap-3">
+                        <a href="https://www.linkedin.com/in/yashwant-hoke-7b0928373?utm_source=share_via&utm_content=profile&utm_medium=member_android"><i class="fab fa-linkedin fa-lg"></i></a>
+                        <a href="https://x.com/PrimeYash153101"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="https://www.instagram.com/yashhhh.og?igsh=cnRleGkyOGRmM3Q0"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-twitch fa-lg"></i></a>
+                    </div>
+                </div>
+
+                <!-- Contact Form (POST to Flask Backend) -->
+                <div class="col-md-6">
+                    <div class="contact-form-card p-4 rounded shadow">
+                        <h4 class="mb-4">Send a Message</h4>
+                        <form action="{{ url_for('index') }}" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label small">Your Name</label>
+                                <input type="text" name="fullname" class="form-control" placeholder="Type your name " required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small">Your Email</label>
+                                <input type="email" name="email" class="form-control" placeholder="xyz@gmail.com..." required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small">Your Message</label>
+                                <textarea name="message" class="form-control" rows="4" placeholder="Hello, I'd like to talk about..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 custom-btn d-flex align-items-center justify-content-center gap-2">
+                                Send Message <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-4 mt-5">
+            <small>© 2026 Yashwant Hoke. Built with inspiration.</small>
+        </footer>
+
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
